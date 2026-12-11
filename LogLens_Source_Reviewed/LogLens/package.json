@@ -1,0 +1,23 @@
+{
+  "name": "loglens-root",
+  "version": "1.0.0",
+  "description": "LogLens – Simplified Security Log Analysis for System Administrators",
+  "scripts": {
+    "start:backend": "powershell -Command \"$env:PYTHONPATH='.'; .\\venv\\Scripts\\python backend/app.py\"",
+    "start:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "test:backend": "powershell -Command \"$env:PYTHONPATH='.'; .\\venv\\Scripts\\python -m pytest -v -s tests\"",
+    "benchmark": "powershell -Command \"$env:PYTHONPATH='.'; .\\venv\\Scripts\\python tests/benchmark_large_file.py\""
+  },
+  "keywords": [
+    "security",
+    "siem",
+    "log-analysis",
+    "flask",
+    "react",
+    "recharts",
+    "threat-detection"
+  ],
+  "author": "LogLens Internship Team",
+  "license": "MIT"
+}

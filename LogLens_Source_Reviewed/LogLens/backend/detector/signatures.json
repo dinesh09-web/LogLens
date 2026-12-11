@@ -1,0 +1,127 @@
+{
+  "version": "1.0.0",
+  "signatures": [
+    {
+      "id": "SQLI-001",
+      "category": "SQL Injection",
+      "pattern": "(?i)('\\s*(or|and)\\s*'?(\\d+|\\w+)'?\\s*=\\s*'?(\\d+|\\w+)'?|'\\s*(or|and)\\s+true\\b|'\\s*(or|and)\\s+'1'='1)",
+      "base_severity": "High",
+      "description": "SQL injection tautology pattern (' OR 1=1 / ' OR 'x'='x')",
+      "confidence": "High"
+    },
+    {
+      "id": "SQLI-002",
+      "category": "SQL Injection",
+      "pattern": "(?i)\\bunion\\s+(all\\s+)?select\\b",
+      "base_severity": "High",
+      "description": "SQL injection UNION SELECT payload to extract database records",
+      "confidence": "High"
+    },
+    {
+      "id": "SQLI-003",
+      "category": "SQL Injection",
+      "pattern": "(?i)(\\bselect\\b.+?\\bfrom\\b|\\binsert\\s+into\\b|\\bdelete\\s+from\\b|\\bdrop\\s+(table|database)\\b|\\bupdate\\s+\\w+\\s+set\\b)",
+      "base_severity": "High",
+      "description": "Direct SQL manipulation statement injected in request parameter",
+      "confidence": "Medium"
+    },
+    {
+      "id": "SQLI-004",
+      "category": "SQL Injection",
+      "pattern": "(?i)\\b(sleep\\s*\\(\\s*\\d+\\s*\\)|benchmark\\s*\\(\\s*\\d+\\s*,|waitfor\\s+delay\\b)",
+      "base_severity": "High",
+      "description": "Time-based blind SQL injection probe (SLEEP / BENCHMARK)",
+      "confidence": "High"
+    },
+    {
+      "id": "SQLI-005",
+      "category": "SQL Injection",
+      "pattern": "(?i)(information_schema\\.(tables|columns)|sys\\.tables|sqlite_master|pg_catalog)",
+      "base_severity": "High",
+      "description": "Database schema enumeration probe targeting system catalogs",
+      "confidence": "High"
+    },
+    {
+      "id": "SQLI-006",
+      "category": "SQL Injection",
+      "pattern": "(?i)(--|#|/\\*.*?\\*/|;\\s*shutdown|exec\\s*\\(|xp_cmdshell)",
+      "base_severity": "Medium",
+      "description": "SQL inline comment or stacked command execution sequence",
+      "confidence": "Medium"
+    },
+
+    {
+      "id": "XSS-001",
+      "category": "Cross-Site Scripting",
+      "pattern": "(?i)<script\\b[^>]*>(.*?<\\/script>)?",
+      "base_severity": "High",
+      "description": "Direct HTML <script> tag injection attempt",
+      "confidence": "High"
+    },
+    {
+      "id": "XSS-002",
+      "category": "Cross-Site Scripting",
+      "pattern": "(?i)javascript\\s*:",
+      "base_severity": "High",
+      "description": "JavaScript pseudo-protocol payload in URL or attribute",
+      "confidence": "High"
+    },
+    {
+      "id": "XSS-003",
+      "category": "Cross-Site Scripting",
+      "pattern": "(?i)\\bon(error|load|click|mouseover|focus|submit|blur|input|change|keyup|keydown)\\s*=",
+      "base_severity": "High",
+      "description": "Inline DOM event handler injection (e.g. onerror=, onload=)",
+      "confidence": "High"
+    },
+    {
+      "id": "XSS-004",
+      "category": "Cross-Site Scripting",
+      "pattern": "(?i)<(img|svg|iframe|body|input|audio|video|details)\\b[^>]*(onerror|onload|src\\s*=\\s*['\"]?javascript:)",
+      "base_severity": "High",
+      "description": "HTML tag injection using multimedia elements with executable attributes",
+      "confidence": "High"
+    },
+    {
+      "id": "XSS-005",
+      "category": "Cross-Site Scripting",
+      "pattern": "(?i)(document\\.(cookie|location|domain)|window\\.location|eval\\s*\\(|alert\\s*\\()",
+      "base_severity": "Medium",
+      "description": "Client-side script execution or cookie theft API call",
+      "confidence": "Medium"
+    },
+
+    {
+      "id": "TRAV-001",
+      "category": "Directory Traversal",
+      "pattern": "(?i)(\\.\\.[\\/\\\\]|[\\/\\\\]\\.\\.)",
+      "base_severity": "High",
+      "description": "Standard dot-dot-slash directory traversal sequence (../ or ..\\)",
+      "confidence": "High"
+    },
+    {
+      "id": "TRAV-002",
+      "category": "Directory Traversal",
+      "pattern": "(?i)(/etc/(passwd|shadow|hosts|group|issue)|/proc/self/|/sys/class)",
+      "base_severity": "High",
+      "description": "Path traversal targeting sensitive Unix system files",
+      "confidence": "High"
+    },
+    {
+      "id": "TRAV-003",
+      "category": "Directory Traversal",
+      "pattern": "(?i)([a-zA-Z]:[/\\\\]windows[/\\\\](system32|win\\.ini)|boot\\.ini)",
+      "base_severity": "High",
+      "description": "Path traversal targeting Windows system files (win.ini, system32)",
+      "confidence": "High"
+    },
+    {
+      "id": "TRAV-004",
+      "category": "Directory Traversal",
+      "pattern": "(?i)(WEB-INF/web\\.xml|\\.env|wp-config\\.php|config\\.php|\\.git/)",
+      "base_severity": "High",
+      "description": "Path traversal or information disclosure probe for application secrets",
+      "confidence": "High"
+    }
+  ]
+}
