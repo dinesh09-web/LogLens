@@ -1,4 +1,4 @@
-const BASE_URL = '/api';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 const CHUNKED_UPLOAD_THRESHOLD = 5 * 1024 * 1024; // Use chunked upload for files > 5 MB
 
 export const api = {
