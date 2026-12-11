@@ -5,9 +5,8 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 
 class Config:
-    # A fixed development-only fallback keeps local setup simple. Always set SECRET_KEY
-    # from the hosting provider's environment variables in production.
-    SECRET_KEY = os.environ.get("SECRET_KEY") or "dev-only-change-this-secret-before-production"
+    # Set SECRET_KEY in the hosting provider's environment variables.
+    SECRET_KEY = os.environ.get("SECRET_KEY")
     DATABASE_PATH = os.environ.get(
         "DATABASE_PATH", str(BASE_DIR / "database" / "loglens.db")
     )
